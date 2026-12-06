@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoboHome</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #151a23;
+    color: #e9edf5;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 220px;
+    background: #202938;
+    border-right: 1px solid #354154;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #91a1b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.nav-title {
+    color: #91a1b8;
+    font-size: 11px;
+    margin: 20px 10px 10px;
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 12px;
+    margin: 4px 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #d9e1ee;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #303e53;
+    border-color: #52647d;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #354154;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.muted {
+    color: #9ba9bc;
+    font-size: 13px;
+}
+
+.mode {
+    color: #70d69b;
+    border: 1px solid #397c5a;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+/* PANELS */
+
+.panel {
+    background: #202938;
+    border: 1px solid #354154;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin: 0 0 17px;
+}
+
+.robot-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-left: 4px solid #7797c5;
+}
+
+.robot-icon {
+    width: 90px;
+    height: 90px;
+    background: #303e53;
+    border: 1px solid #52647d;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    flex-shrink: 0;
+}
+
+.robot-panel h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+/* LIGHT CARDS */
+
+.light-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+.light-card {
+    background: #293548;
+    border: 1px solid #40516a;
+    padding: 16px;
+}
+
+.light-icon {
+    font-size: 27px;
+}
+
+.room-name {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 0 8px;
+}
+
+.status {
+    font-size: 12px;
+    color: #9ba9bc;
+    margin-bottom: 15px;
+}
+
+.status.on {
+    color: #70d69b;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.control {
+    padding: 9px 13px;
+    border: 1px solid #637d9e;
+    background: #405b7e;
+    color: white;
+    margin: 3px 3px 3px 0;
+}
+
+.control.off {
+    background: #343e4e;
+    border-color: #536174;
+}
+
+.control:hover {
+    filter: brightness(1.2);
+}
+
+.all-controls {
+    margin-top: 15px;
+}
+
+/* CHAT */
+
+.chat {
+    background: #18212f;
+    border: 1px solid #354154;
+    min-height: 190px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.message {
+    margin: 0 0 15px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+.message strong {
+    color: #91b8e9;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #151d29;
+    color: white;
+    border: 1px solid #52647d;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #91b8e9;
+}
+
+.send {
+    background: #405b7e;
+    border: 1px solid #637d9e;
+    color: white;
+    padding: 0 22px;
+}
+
+.footer {
+    color: #8290a4;
+    font-size: 11px;
+    text-align: center;
+    padding: 15px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 170px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .light-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid #354154;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-button {
+        display: inline-block;
+        width: auto;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .robot-panel {
+        align-items: flex-start;
+    }
+
+    .robot-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 35px;
+    }
+
+    .light-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">🤖 RoboHome</div>
+        <div class="subtitle">HOME CONTROL SYSTEM</div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <button class="nav-button active"
+            onclick="goTo('dashboard')">
+            ▦ Dashboard
+        </button>
+
+        <button class="nav-button"
+            onclick="goTo('lights')">
+            ◉ Room Lights
+        </button>
+
+        <button class="nav-button"
+            onclick="goTo('assistant')">
+            ◈ Robo Assistant
+        </button>
+
+        <div class="nav-title">SYSTEM</div>
+
+        <button class="nav-button"
+            onclick="showSettings()">
+            ⚙ Settings
+        </button>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Smart Home Dashboard</h1>
+                <div class="muted">
+                    Welcome to your home control center.
+                </div>
+            </div>
+
+            <div class="mode">● DEMO MODE</div>
+        </header>
+
+        <section class="panel robot-panel">
+            <div class="robot-icon">🤖</div>
+
+            <div>
+                <h2>Hello! I'm Robo.</h2>
+                <div class="muted">
+                    Your personal home assistant.
+                </div>
+                <p style="color:#70d69b;font-size:12px">
+                    ● <span id="connection">Connecting...</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="lights">
+            <div class="panel">
+                <h2>Room Light Controls</h2>
+
+                <div class="light-grid" id="lightGrid">
+
+                    <div class="light-card" data-room="Bedroom">
+                        <div class="light-icon">💡</div>
+                        <div class="room-name">Bedroom</div>
+                        <div class="status">● OFF</div>
+                        <button class="control"
+                            onclick="controlLight('Bedroom','on')">
+                            ON
+                        </button>
+                        <button class="control off"
+                            onclick="controlLight('Bedroom','off')">
+                            OFF
+                        </button>
+                    </div>
+
+                    <div class="light-card" data-room="Living Room">
+                        <div class="light-icon">💡</div>
+                        <div class="room-name">Living Room</div>
+                        <div class="status">● OFF</div>
+                        <button class="control"
+                            onclick="controlLight('Living Room','on')">
+                            ON
+                        </button>
+                        <button class="control off"
+                            onclick="controlLight('Living Room','off')">
+                            OFF
+                        </button>
+                    </div>
+
+                    <div class="light-card" data-room="Kitchen">
+                        <div class="light-icon">💡</div>
+                        <div class="room-name">Kitchen</div>
+                        <div class="status">● OFF</div>
+                        <button class="control"
+                            onclick="controlLight('Kitchen','on')">
+                            ON
+                        </button>
+                        <button class="control off"
+                            onclick="controlLight('Kitchen','off')">
+                            OFF
+                        </button>
+                    </div>
+
+                    <div class="light-card" data-room="Hallway">
+                        <div class="light-icon">💡</div>
+                        <div class="room-name">Hallway</div>
+                        <div class="status">● OFF</div>
+                        <button class="control"
+                            onclick="controlLight('Hallway','on')">
+                            ON
+                        </button>
+                        <button class="control off"
+                            onclick="controlLight('Hallway','off')">
+                            OFF
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="all-controls">
+                    <button class="control"
+                        onclick="sendCommand('turn all lights on')">
+                        TURN ALL ON
+                    </button>
+
+                    <button class="control off"
+                        onclick="sendCommand('turn all lights off')">
+                        TURN ALL OFF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="assistant">
+            <div class="panel">
+                <h2>Talk to Robo</h2>
+
+                <div class="chat" id="chat">
+                    <div class="message">
+                        <strong>Robo:</strong>
+                        Hello! I'm ready to help you.
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <input
+                        id="command"
+                        type="text"
+                        placeholder="Write a command for Robo..."
+                        onkeydown="if(event.key==='Enter') sendChat()"
+                    >
+
+                    <button class="send" onclick="sendChat()">
+                        SEND
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            ROBOHOME • HTML FRONTEND • PYTHON BACKEND
+        </div>
+
+    </main>
+</div>
+
+<script>
+
+function goTo(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showSettings() {
+    alert("RoboHome settings\n\nBackend: Python\nMode: Demo");
+}
+
+function addMessage(sender, message) {
+    const chat = document.getElementById("chat");
+
+    const line = document.createElement("div");
+    line.className = "message";
+
+    const name = document.createElement("strong");
+    name.textContent = sender + ": ";
+
+    const text = document.createTextNode(message);
+
+    line.appendChild(name);
+    line.appendChild(text);
+    chat.appendChild(line);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function updateLights(states) {
+    document.querySelectorAll(".light-card").forEach(card => {
+        const room = card.dataset.room;
+        const isOn = states[room];
+
+        const status = card.querySelector(".status");
+
+        status.textContent = isOn ? "● ON" : "● OFF";
+        status.className = isOn ? "status on" : "status";
+    });
+}
+
+async function refreshStatus() {
+    try {
+        const response = await fetch("/api/status");
+        const data = await response.json();
+
+        updateLights(data.lights);
+
+        document.getElementById("connection").textContent =
+            "Python backend connected";
+
+    } catch (error) {
+        document.getElementById("connection").textContent =
+            "Backend connection problem";
+    }
+}
+
+async function sendCommand(command) {
+    addMessage("You", command);
+
+    try {
+        const response = await fetch("/api/command", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({command: command})
+        });
+
+        const data = await response.json();
+
+        addMessage("Robo", data.reply);
+        updateLights(data.lights);
+
+    } catch (error) {
+        addMessage("Robo", "I couldn't reach my Python backend.");
+    }
+}
+
+function sendChat() {
+    const input = document.getElementById("command");
+    const command = input.value.trim();
+
+    if (!command) return;
+
+    input.value = "";
+    sendCommand(command);
+}
+
+async function controlLight(room, state) {
+    await sendCommand("turn " + state + " " + room);
+}
+
+refreshStatus();
+
+setInterval(refreshStatus, 5000);
+
+</script>
+
+</body>
+</html>
