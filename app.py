@@ -7,7 +7,7 @@ import os
 # ROBOHOME PYTHON BACKEND
 # ==================================
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 
 lights = {
     "Bedroom": False,
